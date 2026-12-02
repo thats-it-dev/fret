@@ -6,7 +6,7 @@ import { sharedStyles, toast, SETTINGS_ICON } from "https://kit.thatsit.app/kit.
 import { DIFFICULTY_LEVELS } from "../src/difficulty.js";
 import { nearestCommonBpm } from "./metronome.js";
 import { getGoalMinutes, getTodayMs, setGoalMinutes } from "../src/goals.js";
-import { settingsDialog, settingsDialogStyles } from "./ui/settings-dialog.js";
+import { settingsDialog } from "./ui/settings-dialog.js";
 
 export class AppMain extends LitElement {
 	static properties = {
@@ -17,7 +17,6 @@ export class AppMain extends LitElement {
 	};
 
 	static styles = [
-		settingsDialogStyles,
 		sharedStyles,
 		css`
 			.page {
@@ -51,16 +50,6 @@ export class AppMain extends LitElement {
 			.section {
 				padding: 16px;
 			}
-			.icon-btn {
-				background: none;
-				border: 0;
-				padding: 0;
-				cursor: pointer;
-				display: grid;
-				place-items: center;
-				color: var(--text-muted);
-			}
-			.icon-btn:hover { color: var(--text-primary); }
 		`,
 	];
 
@@ -105,6 +94,7 @@ export class AppMain extends LitElement {
 					open: this._settingsOpen,
 				})}
 			</div>
+			<tk-toasts></tk-toasts>
 		`;
 	}
 
