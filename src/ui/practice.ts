@@ -39,15 +39,25 @@ export class PracticeUI extends LitElement {
 		}, 100);
 	}
 
+	disconnectedCallback(): void {
+		super.disconnectedCallback();
+		if (this.timerId) {
+			clearInterval(this.timerId);
+			this.timerId = null;
+		}
+	}
+
 	stop(): void {
 		this.started = false;
 		if (this.timerId) {
 			clearInterval(this.timerId);
 			this.timerId = null;
 		}
+		const elapsed = this.sessionMs;
+		this.sessionMs = 0;
 		import("../goals.js").then((m) => {
-			m.addSessionDuration(this.sessionMs);
-			this.sessionMs = 0;
+			m.addSessionDuration(elapsed);
+			this.todayMs = m.getTodayMs();
 		});
 	}
 
@@ -64,17 +74,14 @@ export class PracticeUI extends LitElement {
 		const seconds = Math.floor((this.sessionMs % 60000) / 1000);
 		const display = `${minutes}m ${seconds.toString().padStart(2, "0")}s`;
 
-		const progress = this.goalMin > 0 ? Math.min(this.todayMs / (this.goalMin * 60 * 1000), 1) : 0;
-
 		return html`
 			<div class="practice-row">
 				<span class="timer">${display}</span>
 				<tk-progress
 					label="today"
 					unit="min"
-					.value=${Math.round(this.todayMs / 60000)}
+					.value=${Math.round((this.todayMs + this.sessionMs) / 60000)}
 					.max=${this.goalMin}
-					.pct=${progress}
 				></tk-progress>
 				<button class="btn" @click=${this._toggle}>${this.started ? "Stop" : "Start"}</button>
 			</div>
